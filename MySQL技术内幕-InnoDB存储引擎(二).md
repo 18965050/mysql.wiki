@@ -17,7 +17,7 @@ InnoDB存储引擎最早由Innobase Oy公司开发, 其特点是支持ACID事务
 InnoDB的后台线程有多个不同的类型,分别处理不同的任务
 
 ##### Master Thread
-Master Thread负责将缓存池中的数据异步刷新到磁盘中,包装数据的一致性, 包括脏读, 合并插入缓存(INSERT_BUFFER),UNDO页的回收
+Master Thread负责将缓存池中的数据异步刷新到磁盘中,包括数据的一致性, 包括脏页, 合并插入缓存(INSERT_BUFFER),UNDO页的回收
 
 ##### IO Thread
 IO Thread采用异步AIO的方式来实现数据的读写请求. InnoDB 1.0版本中共有4个IO Thread: write, read, insert_buffer和log. 在1.0.x版本中, read和write io线程增加到4个, 并可使用`innodb_read_io_threads`和`innodb_write_io_threads`参数设置和查看
@@ -89,7 +89,7 @@ InnoDB存储引擎内部有两种checkpoint:
 ### InnoDB关键特性
 #### 插入缓冲
 插入缓冲是InnoDB针对非聚集索引进行插入或更新操作进行的开创性设计.针对这类索引的插入或更新操作, 先判断索引是否在缓冲池内, 是则直接插入, 不是则先放入到Insert Buffer对象中. 这样数据库的这个非聚集索引看似已经插入到叶子节点, 但实际上并没有, 只是存放在另一个位置上. 然后再以一定的频率进行Insert Buffer和辅助索引页子节点的merge操作. 这大大提升了对非聚集索引的插入性能. 其使用时需满足连个条件
-- 索引第辅助索引(Secondary Index)
+- 索引是辅助索引(Secondary Index)
 - 索引不是唯一的
 
 #### 两次写
@@ -98,7 +98,7 @@ InnoDB存储引擎内部有两种checkpoint:
 
 #### 自适应哈希索引
 InnoDB存储引擎会监控对象上各索引页的查询, 如果观察到建立哈希索引可由代理性能提升,则建立自适应哈希索引(AHI), 而不是默认的B+数索引.
-AHI建立和使用有一个要求:挤对索引的访问必须是连续的. 可通过
+AHI建立和使用有一个要求:即对索引的访问必须是连续的. 可通过
 ```shell
 show variables like 'innodb_adaptive_hash_index';
 ```

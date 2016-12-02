@@ -117,8 +117,11 @@ innodb_data_file_path=<path1>:<spec>[;<path1>:<spec>]
 - innodb_log_group_home_dir:重做日志路径. 默认为`./`,表示在MySQL datadir路径下 
 
 重做日志和binlog的区别:
-1. binlog记录的是于MySQL数据库相关的日志, 包括InnoDB,MyISAM, Heap等其他存储引擎的日志. 而I来咯DB点重做日志只记录该存储引擎自身的事务日志
+
+1. binlog记录的是于MySQL数据库相关的日志, 包括InnoDB,MyISAM, Heap等其他存储引擎的日志. 而InnoDB重做日志只记录该存储引擎自身的事务日志
+
 2. 记录的内容不同. binlog记录的是事务的具体内容,为逻辑日志. 而InnoDB重做日志记录的是每个页更改的物理日志
+
 3. 记录的时间不一样.binlog在事务提交前进行记录, 只写磁盘一次.不管此时事务有多大.而在事务进行过程中, 却不断有重做日志条目被写入重做日志文件中
 
 重做日志条件的结构为:
