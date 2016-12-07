@@ -34,6 +34,7 @@ cardinality并不是实时更新的,可通过命令:
 ```sql
 analyze table <tableName>;
 ```
+来手动更新
 
 ### Online DDL
 在MySQL5.6版本后, MySQL开始支持Online DDL,允许在进行DML操作的同时支持对表结构的修改.虽然在之前的版本中也支持在线DDL表结构修改, 但实现并不是很好(比如通过临时表或复制表来实现). 其对索引的修改语法为:

@@ -34,7 +34,7 @@ InnoDB中的锁分为两类:
 - SELECT ... LOCK IN SHARE MODE: 加S锁. 可加S锁, 但不能加X锁
 
 #### 自增长与锁
-自增长列的锁是一种特殊的锁, 称之为Auto-Inc Lock. 在MySQL5.1.22版本前, 其实现方式并不是再等事务结束后才释放锁, 而是在自增长值插入后就释放锁(为了提升性能); 在MySQL5.1.22版本后, 其又进一步进行了优化, 采用一种轻量级互斥量的自增长实现机制. 影响自增长锁的参数为`innodb_autoinc_lock_mode`, 其含义说明如下:
+自增长列的锁是一种特殊的锁, 称之为Auto-Inc Lock. 在MySQL5.1.22版本前, 其实现方式并不是等事务结束后才释放锁, 而是在自增长值插入后就释放锁(为了提升性能); 在MySQL5.1.22版本后, 其又进一步进行了优化, 采用一种轻量级互斥量的自增长实现机制. 影响自增长锁的参数为`innodb_autoinc_lock_mode`, 其含义说明如下:
 ![autolock-inc-mode](attachment/img/6/autolock-inc-mode.png)
 
 另外,需要注意的是在InnoDB存储引擎中, 自增长列必须是索引, 且必须是索引中的第一个列; 第二点在MyISAM存储引擎中不要求
