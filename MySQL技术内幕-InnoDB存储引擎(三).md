@@ -59,7 +59,7 @@ alter table mysql.slow_log engine-MyISAM;
 set global slow_query_log=on; 
 ```
 
-InnoSQL版本加强了对应SQL语句的捕获方式. 在原版MySQL的基础上在slow log中添加了对于逻辑读取(logical reads)和物理读取(physical reads)的统计. 物理读取指的是从磁盘镜像IO读取的次数, 逻辑读取指的是包含所有的读取, 不管是磁盘还是缓冲池.用于可以通过额外的参数`long_query_io`将超过指定逻辑IO次数的SQL语句记录到slow log中.该值默认为100.为了兼容原MySQL数据库的运行方式, 还添加了`slow_query_type`参数. 用于表示启用slow log的方式. 可选值:
+InnoSQL版本(这个是网易的MySQL定制版本)加强了对应SQL语句的捕获方式. 在原版MySQL的基础上在slow log中添加了对于逻辑读取(logical reads)和物理读取(physical reads)的统计. 物理读取指的是从磁盘镜像IO读取的次数, 逻辑读取指的是包含所有的读取, 不管是磁盘还是缓冲池.用于可以通过额外的参数`long_query_io`将超过指定逻辑IO次数的SQL语句记录到slow log中.该值默认为100.为了兼容原MySQL数据库的运行方式, 还添加了`slow_query_type`参数. 用于表示启用slow log的方式. 可选值:
 - 0: 不将SQL语句记录到slow log
 - 1: 根据运行时间将SQL语句记录到slow log
 - 2: 根据逻辑IO次数将SQL语句记录到slow log
@@ -73,7 +73,7 @@ InnoSQL版本加强了对应SQL语句的捕获方式. 在原版MySQL的基础上
 
 可以通过
 ```sql
-show variables like 'log-bin%';
+show variables like 'log_bin%';
 ```
 来判断二进制文件是否启动(默认不启用). 如果启用后, 二进制文件的默认命名规则为主机名+序列号, 存放在`datadir`目录下
 
