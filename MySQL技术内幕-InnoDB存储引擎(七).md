@@ -97,7 +97,7 @@ MySQL的事务隔离级别和SQL标准定义的完全相同, 为:
 - REPEATABLE READ
 - SERIALIZABLE
 
-MySQL默认的隔离级别为REPEATABLE READ, 这和Oracle或SQL Server的不同. 其再此级别上, 通过next-key lock技术, 实际上可以达到SERIALIZABLE的隔离级别
+MySQL默认的隔离级别为REPEATABLE READ, 这和Oracle或SQL Server的不同. 其在此级别上, 通过next-key lock技术, 实际上可以达到SERIALIZABLE的隔离级别
 
 修改全局或会话的隔离级别语句为:
 ```sql

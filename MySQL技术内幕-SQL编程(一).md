@@ -15,7 +15,7 @@ SQL编程的三个阶段:
 ### SQL_MODE
 强烈建议将SQL_MODE设置为严格模式.其配置项有:
 - STRICT_TRANS_TABLES: 该模式下, 如果一个值不能插入到一个事务表(比如使用InnoDB存储引擎的表),则中断当前的操作不影响非事务表(比如使用MyISAM存储引擎的表)
-- ALLOW_INVALID_DATES: 该选项并不完全对日期的合法性做校验. 只检查月份是否在1~12之间,日期是否在1~31之间. 该模式仅对DATE和DATETIME有效, 对TIMESTAMP无效
+- ALLOW_INVALID_DATES: 该选项并不完全对日期的合法性做校验. 只检查月份是否在`1~12`之间,日期是否在`1~31`之间. 该模式仅对DATE和DATETIME有效, 对TIMESTAMP无效
 - ANSI_QUOTES: 启用后, 不能用双引号来引用字符串,因为其将被解释为识别符. 
 - ERROR_FOR_DIVISION_BY_ZERO: 不允许除数为0
 - HIGH_NOT_PRECEDENCE: 提示NOT运算符的优先级. 比如 `NOT a BETWEEN b AND c`会被解释为`NOT (a BETWEEN b AND c)`
