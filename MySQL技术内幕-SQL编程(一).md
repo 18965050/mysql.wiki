@@ -111,7 +111,7 @@ alter table t modify column a VARCHAR(10) COLLATE utf8_bin;
 再去查询时就只会返回一条记录了. 
 
 #### CHAR和VARCHAR
-这是最常使用的两种字符串类型. CHAR用于保存固定长度的字符串, VARCHAR用于保存变长字符类型. 对于CHAR类型, 长度范围是0~255,而对于VARCHAR,长度范围是0~65535.需要注意的是, 这里长度指的是字符长度,而不是字节长度. 
+这是最常使用的两种字符串类型. CHAR用于保存固定长度的字符串, VARCHAR用于保存变长字符类型. 对于CHAR类型, 长度范围是`0~255`,而对于VARCHAR,长度范围是`0~65535`.需要注意的是, 这里长度指的是字符长度,而不是字节长度. 
 
 对于CHAR类型, MySQL在进行数据存储时会自动进行右边填充(right padding), 而查询时的数据显示又会将填充字符(0x20)删除(除非sql_mode设置了PAD_CHAR_TO_FULL_LENGTH). 
 
